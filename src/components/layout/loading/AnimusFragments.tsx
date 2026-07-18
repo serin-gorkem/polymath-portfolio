@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 
 import {
   GATHER_DURATION_SECONDS,
@@ -62,7 +62,7 @@ export default function AnimusFragments({
           rootY - fragmentCenterY;
 
         return (
-          <motion.div
+          <m.div
             key={fragment.id}
             className="
               absolute

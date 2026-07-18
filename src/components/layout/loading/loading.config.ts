@@ -8,9 +8,9 @@ export const GATHER_DURATION_SECONDS = 1.5;
 
 export const GATHER_BUFFER_MS = 100;
 
-export const TREE_COLUMNS = 12;
+export const TREE_COLUMNS = 8;
 
-export const TREE_ROWS = 8;
+export const TREE_ROWS = 5;
 
 export const TREE_REVEAL_DURATION_SECONDS = 2;
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 
 import {
   INITIALIZING_DURATION_SECONDS,
@@ -8,7 +8,7 @@ import {
 
 export default function LoadingStatus() {
   return (
-    <motion.div
+    <m.div
       className="
         pointer-events-none
         absolute
@@ -33,7 +33,7 @@ export default function LoadingStatus() {
         ease: "easeInOut",
       }}
     >
-      <motion.div
+      <m.div
         className="
           relative
           flex
@@ -82,7 +82,7 @@ export default function LoadingStatus() {
         </span>
 
         <div className="relative mt-5 h-px w-full overflow-hidden bg-white/15">
-          <motion.div
+          <m.div
             className="
               absolute
               inset-y-0
@@ -115,7 +115,7 @@ export default function LoadingStatus() {
             }}
           />
 
-          <motion.span
+          <m.span
             className="
               absolute
               top-1/2
@@ -163,7 +163,7 @@ export default function LoadingStatus() {
           />
         </div>
 
-        <motion.span
+        <m.span
           className="
             mt-2
             self-end
@@ -186,8 +186,8 @@ export default function LoadingStatus() {
           }}
         >
           ARCHIVE CONNECTION ESTABLISHED
-        </motion.span>
-      </motion.div>
-    </motion.div>
+        </m.span>
+      </m.div>
+    </m.div>
   );
 }

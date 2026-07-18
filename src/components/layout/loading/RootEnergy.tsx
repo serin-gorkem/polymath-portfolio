@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 
 import {
   GATHER_DURATION_SECONDS,
@@ -18,7 +18,7 @@ export default function RootEnergy({
   phase,
 }: RootEnergyProps) {
   return (
-    <motion.div
+    <m.div
       className="
         pointer-events-none
         absolute
@@ -65,6 +65,6 @@ export default function RootEnergy({
           `,
         }}
       />
-    </motion.div>
+    </m.div>
   );
 }

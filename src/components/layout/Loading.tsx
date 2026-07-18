@@ -12,6 +12,8 @@ import {
   TREE_START_DELAY_MS,
 } from "./loading/loading.config";
 
+import MotionProvider from "@/components/providers/MotionProvider";
+
 import {
   generateFragments,
   generateTreeFragments,
@@ -25,22 +27,16 @@ import type {
 } from "./loading/loading.types";
 
 export default function Loading() {
-  const [fragments] = useState<Fragment[]>(
-    generateFragments,
-  );
+  const [fragments] = useState<Fragment[]>(generateFragments);
 
-  const [treeFragments] = useState<
-    TreeFragment[]
-  >(generateTreeFragments);
+  const [treeFragments] = useState<TreeFragment[]>(generateTreeFragments);
 
-  const [phase, setPhase] =
-    useState<LoadingPhase>("initializing");
+  const [phase, setPhase] = useState<LoadingPhase>("initializing");
 
-  const [viewport, setViewport] =
-    useState<Viewport>({
-      width: 0,
-      height: 0,
-    });
+  const [viewport, setViewport] = useState<Viewport>({
+    width: 0,
+    height: 0,
+  });
 
   /**
    * Vakum hedefi için viewport ölçüsü.
@@ -55,16 +51,10 @@ export default function Loading() {
 
     updateViewport();
 
-    window.addEventListener(
-      "resize",
-      updateViewport,
-    );
+    window.addEventListener("resize", updateViewport);
 
     return () => {
-      window.removeEventListener(
-        "resize",
-        updateViewport,
-      );
+      window.removeEventListener("resize", updateViewport);
     };
   }, []);
 
@@ -87,12 +77,13 @@ export default function Loading() {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[9999] overflow-hidden bg-[#020305]">
-      {/* Ortam ışığı */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: `
+    <MotionProvider>
+      <div className="fixed inset-0 z-[9999] overflow-hidden bg-[#020305]">
+        {/* Ortam ışığı */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: `
             radial-gradient(
               circle at center,
               rgba(125, 165, 200, 0.2) 0%,
@@ -100,14 +91,14 @@ export default function Loading() {
               transparent 68%
             )
           `,
-        }}
-      />
+          }}
+        />
 
-      {/* Scan lines */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage: `
+        {/* Scan lines */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.08]"
+          style={{
+            backgroundImage: `
             repeating-linear-gradient(
               to bottom,
               transparent 0px,
@@ -115,29 +106,26 @@ export default function Loading() {
               rgba(255, 255, 255, 0.3) 4px
             )
           `,
-        }}
-      />
+          }}
+        />
 
-      <AnimusFragments
-        fragments={fragments}
-        phase={phase}
-        viewport={viewport}
-      />
+        <AnimusFragments
+          fragments={fragments}
+          phase={phase}
+          viewport={viewport}
+        />
 
-      <RootEnergy phase={phase} />
+        <RootEnergy phase={phase} />
 
-      <ArchiveTreeReveal
-        phase={phase}
-        treeFragments={treeFragments}
-      />
+        <ArchiveTreeReveal phase={phase} treeFragments={treeFragments} />
 
-      <LoadingStatus />
+        <LoadingStatus />
 
-      {/* Genel vignette */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[5]"
-        style={{
-          backgroundImage: `
+        {/* Genel vignette */}
+        <div
+          className="pointer-events-none absolute inset-0 z-[5]"
+          style={{
+            backgroundImage: `
             radial-gradient(
               ellipse at center,
               transparent 38%,
@@ -145,8 +133,9 @@ export default function Loading() {
               rgba(0, 0, 0, 0.86) 100%
             )
           `,
-        }}
-      />
-    </div>
+          }}
+        />
+      </div>
+    </MotionProvider>
   );
 }
