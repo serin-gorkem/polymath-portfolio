@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
+import ArchiveNodes from "@/components/layout/archive/ArchiveNodes";
 import {
   TREE_COLUMNS,
   TREE_DESKTOP_SRC,
@@ -11,10 +12,7 @@ import {
   TREE_ROWS,
 } from "./loading.config";
 
-import type {
-  LoadingPhase,
-  TreeFragment,
-} from "./loading.types";
+import type { LoadingPhase, TreeFragment } from "./loading.types";
 
 type ArchiveTreeRevealProps = {
   phase: LoadingPhase;
@@ -24,34 +22,21 @@ type ArchiveTreeRevealProps = {
 type TreeVariant = "mobile" | "desktop";
 
 function useTreeVariant(): TreeVariant {
-  const [variant, setVariant] =
-    useState<TreeVariant>("desktop");
+  const [variant, setVariant] = useState<TreeVariant>("desktop");
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      "(max-width: 767px)",
-    );
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
 
     const updateVariant = () => {
-      setVariant(
-        mediaQuery.matches
-          ? "mobile"
-          : "desktop",
-      );
+      setVariant(mediaQuery.matches ? "mobile" : "desktop");
     };
 
     updateVariant();
 
-    mediaQuery.addEventListener(
-      "change",
-      updateVariant,
-    );
+    mediaQuery.addEventListener("change", updateVariant);
 
     return () => {
-      mediaQuery.removeEventListener(
-        "change",
-        updateVariant,
-      );
+      mediaQuery.removeEventListener("change", updateVariant);
     };
   }, []);
 
@@ -64,10 +49,7 @@ export default function ArchiveTreeReveal({
 }: ArchiveTreeRevealProps) {
   const variant = useTreeVariant();
 
-  const treeSrc =
-    variant === "mobile"
-      ? TREE_MOBILE_SRC
-      : TREE_DESKTOP_SRC;
+  const treeSrc = variant === "mobile" ? TREE_MOBILE_SRC : TREE_DESKTOP_SRC;
 
   /*
    * Mobile:
@@ -94,23 +76,18 @@ export default function ArchiveTreeReveal({
           lg:w-[min(100vw,1600px)]
         `;
 
-  const gradientClassName =
-    variant === "mobile"
-      ? "h-[28svh]"
-      : "h-[20svh]";
+  const gradientClassName = variant === "mobile" ? "h-[28svh]" : "h-[20svh]";
 
   /*
    * Küçük ekranlarda reveal parçalarının
    * fazla savrulmasını azaltır.
    */
-  const fragmentMovementScale =
-    variant === "mobile" ? 0.6 : 1;
+  const fragmentMovementScale = variant === "mobile" ? 0.6 : 1;
 
   return (
     <div
       aria-hidden="true"
       className="
-        pointer-events-none
         absolute
         inset-0
         z-[8]
@@ -160,9 +137,7 @@ export default function ArchiveTreeReveal({
             transition={{
               duration: 0.45,
 
-              delay:
-                TREE_REVEAL_DURATION_SECONDS -
-                0.35,
+              delay: TREE_REVEAL_DURATION_SECONDS - 0.35,
 
               ease: "easeOut",
             }}
@@ -182,153 +157,103 @@ export default function ArchiveTreeReveal({
               "
             />
           </motion.div>
-
           {/* Parçalı ağaç reveal katmanı */}
           <div className="absolute inset-0">
-            {treeFragments.map(
-              (treeFragment) => {
-                const clipTop =
-                  (treeFragment.row /
-                    TREE_ROWS) *
-                  100;
+            {treeFragments.map((treeFragment) => {
+              const clipTop = (treeFragment.row / TREE_ROWS) * 100;
 
-                const clipBottom =
-                  100 -
-                  ((treeFragment.row + 1) /
-                    TREE_ROWS) *
-                    100;
+              const clipBottom =
+                100 - ((treeFragment.row + 1) / TREE_ROWS) * 100;
 
-                const clipLeft =
-                  (treeFragment.column /
-                    TREE_COLUMNS) *
-                  100;
+              const clipLeft = (treeFragment.column / TREE_COLUMNS) * 100;
 
-                const clipRight =
-                  100 -
-                  ((treeFragment.column + 1) /
-                    TREE_COLUMNS) *
-                    100;
+              const clipRight =
+                100 - ((treeFragment.column + 1) / TREE_COLUMNS) * 100;
 
-                return (
-                  <motion.div
-                    key={`${variant}-${treeFragment.id}`}
-                    className="
+              return (
+                <motion.div
+                  key={`${variant}-${treeFragment.id}`}
+                  className="
                       absolute
                       inset-0
                     "
-                    style={{
-                      clipPath: `inset(
+                  style={{
+                    clipPath: `inset(
                         ${clipTop}%
                         ${clipRight}%
                         ${clipBottom}%
                         ${clipLeft}%
                       )`,
 
-                      willChange:
-                        "transform, opacity, filter",
-                    }}
-                    initial={{
-                      opacity: 0,
+                    willChange: "transform, opacity, filter",
+                  }}
+                  initial={{
+                    opacity: 0,
 
-                      x:
-                        treeFragment.offsetX *
-                        fragmentMovementScale,
+                    x: treeFragment.offsetX * fragmentMovementScale,
 
-                      y:
-                        treeFragment.offsetY *
-                        fragmentMovementScale,
+                    y: treeFragment.offsetY * fragmentMovementScale,
 
-                      scale: 0.86,
+                    scale: 0.86,
 
-                      rotate:
-                        treeFragment.rotate *
-                        fragmentMovementScale,
+                    rotate: treeFragment.rotate * fragmentMovementScale,
 
-                      filter: "blur(7px)",
-                    }}
-                    animate={
-                      phase === "tree"
-                        ? {
-                            opacity: [
-                              0,
-                              0.9,
-                              1,
-                              0,
-                            ],
+                    filter: "blur(7px)",
+                  }}
+                  animate={
+                    phase === "tree"
+                      ? {
+                          opacity: [0, 0.9, 1, 0],
 
-                            x: 0,
-                            y: 0,
+                          x: 0,
+                          y: 0,
 
-                            scale: [
-                              0.86,
-                              1.025,
-                              1,
-                              1,
-                            ],
+                          scale: [0.86, 1.025, 1, 1],
 
-                            rotate: 0,
+                          rotate: 0,
 
-                            filter: [
-                              "blur(7px)",
-                              "blur(1px)",
-                              "blur(0px)",
-                              "blur(0px)",
-                            ],
-                          }
-                        : {
-                            opacity: 0,
+                          filter: [
+                            "blur(7px)",
+                            "blur(1px)",
+                            "blur(0px)",
+                            "blur(0px)",
+                          ],
+                        }
+                      : {
+                          opacity: 0,
 
-                            x:
-                              treeFragment.offsetX *
-                              fragmentMovementScale,
+                          x: treeFragment.offsetX * fragmentMovementScale,
 
-                            y:
-                              treeFragment.offsetY *
-                              fragmentMovementScale,
+                          y: treeFragment.offsetY * fragmentMovementScale,
 
-                            scale: 0.86,
+                          scale: 0.86,
 
-                            rotate:
-                              treeFragment.rotate *
-                              fragmentMovementScale,
+                          rotate: treeFragment.rotate * fragmentMovementScale,
 
-                            filter: "blur(7px)",
-                          }
-                    }
-                    transition={
-                      phase === "tree"
-                        ? {
-                            duration:
-                              treeFragment.duration +
-                              1,
+                          filter: "blur(7px)",
+                        }
+                  }
+                  transition={
+                    phase === "tree"
+                      ? {
+                          duration: treeFragment.duration + 1,
 
-                            delay:
-                              treeFragment.delay,
+                          delay: treeFragment.delay,
 
-                            times: [
-                              0,
-                              0.3,
-                              0.72,
-                              1,
-                            ],
+                          times: [0, 0.3, 0.72, 1],
 
-                            ease: [
-                              0.16,
-                              1,
-                              0.3,
-                              1,
-                            ],
-                          }
-                        : {
-                            duration: 0,
-                          }
-                    }
-                  >
-                    <img
-                      src={treeSrc}
-                      alt=""
-                      draggable={false}
-                      className="
+                          ease: [0.16, 1, 0.3, 1],
+                        }
+                      : {
+                          duration: 0,
+                        }
+                  }
+                >
+                  <img
+                    src={treeSrc}
+                    alt=""
+                    draggable={false}
+                    className="
                         absolute
                         inset-0
                         h-full
@@ -337,12 +262,13 @@ export default function ArchiveTreeReveal({
                         object-contain
                         object-bottom
                       "
-                    />
-                  </motion.div>
-                );
-              },
-            )}
+                  />
+                </motion.div>
+              );
+            })}
           </div>
+          {/* Node katmanı */}
+          <ArchiveNodes phase={phase} variant={variant} debug />
         </div>
       </div>
 
