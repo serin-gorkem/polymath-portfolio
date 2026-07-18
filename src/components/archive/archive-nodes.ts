@@ -2,10 +2,7 @@ export type TreeVariant = "mobile" | "desktop";
 
 export type ArchiveNodeStatus = "active" | "inactive";
 
-export type MobileLabelPlacement =
-  | "bottom"
-  | "left"
-  | "right";
+export type MobileLabelPlacement = "bottom" | "left" | "right";
 
 export type NodePosition = {
   x: number;
@@ -72,7 +69,7 @@ export const ARCHIVE_NODES: ArchiveNodeData[] = [
     ],
     position: {
       desktop: { x: 51, y: 17 },
-      mobile: { x: 50, y: 16 },
+      mobile: { x: 55, y: 23 },
     },
     size: 30,
     href: "/game-development",
@@ -95,7 +92,7 @@ export const ARCHIVE_NODES: ArchiveNodeData[] = [
       "API Integration",
     ],
     position: {
-      desktop: { x: 78, y: 36 },
+      desktop: { x: 70, y: 36 },
       mobile: { x: 82, y: 35 },
     },
     size: 28,
@@ -139,8 +136,8 @@ export const ARCHIVE_NODES: ArchiveNodeData[] = [
       "Unreal Engine",
     ],
     position: {
-      desktop: { x: 64, y: 25 },
-      mobile: { x: 71, y: 28 },
+      desktop: { x: 50, y: 35 },
+      mobile: { x: 54, y: 34 },
     },
     size: 22,
     mobileLabelPlacement: "left",
@@ -161,8 +158,8 @@ export const ARCHIVE_NODES: ArchiveNodeData[] = [
       "Creative Workflows",
     ],
     position: {
-      desktop: { x: 15, y: 48 },
-      mobile: { x: 16, y: 48 },
+      desktop: { x: 35, y: 59 },
+      mobile: { x: 40, y: 43 },
     },
     size: 21,
     mobileLabelPlacement: "right",
@@ -183,8 +180,8 @@ export const ARCHIVE_NODES: ArchiveNodeData[] = [
       "User Flows",
     ],
     position: {
-      desktop: { x: 29, y: 49 },
-      mobile: { x: 31, y: 59 },
+      desktop: { x: 65, y: 51 },
+      mobile: { x: 69, y: 41 },
     },
     size: 21,
     mobileLabelPlacement: "right",
@@ -205,8 +202,8 @@ export const ARCHIVE_NODES: ArchiveNodeData[] = [
       "Visual Rhythm",
     ],
     position: {
-      desktop: { x: 72, y: 51 },
-      mobile: { x: 69, y: 61 },
+      desktop: { x: 29, y: 49 },
+      mobile: { x: 31, y: 39 },
     },
     size: 21,
     mobileLabelPlacement: "left",
@@ -227,8 +224,8 @@ export const ARCHIVE_NODES: ArchiveNodeData[] = [
       "Reusable Systems",
     ],
     position: {
-      desktop: { x: 86, y: 49 },
-      mobile: { x: 84, y: 50 },
+      desktop: { x: 50, y: 55 },
+      mobile: { x: 54, y: 44 },
     },
     size: 21,
     mobileLabelPlacement: "left",

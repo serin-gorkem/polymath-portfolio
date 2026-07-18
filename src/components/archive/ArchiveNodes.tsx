@@ -435,7 +435,7 @@ export default function ArchiveNodes({
 
               {!isActive && !compact && (
                 <span className="ml-2 text-white/25">
-                  Developing
+                  Coming Soon
                 </span>
               )}
             </span>
