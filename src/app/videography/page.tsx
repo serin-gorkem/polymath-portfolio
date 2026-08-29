@@ -83,6 +83,7 @@ const projects = [
       "Senaryo · Creative Direction · AI Video · İçerik Seçimi · Kurgu",
     video: "/videos/videography/fuyapi-ai-live.mp4",
     poster: "/images/videography/fuyapi-ai-live.jpg",
+    publishedUrl: "https://www.instagram.com/reel/DYPSj4mAXv2/",
   },
   {
     id: "08",
@@ -93,6 +94,7 @@ const projects = [
     contribution: "UI Design · Motion Graphics · Kurgu · Bilgi Görselleştirme",
     video: "/videos/videography/byron-location-ui.mp4",
     poster: "/images/videography/byron-location-ui.jpg",
+    publishedUrl: "https://www.instagram.com/reel/DZKmYxrqiyC/",
   },
   {
     id: "09",
@@ -114,7 +116,7 @@ const archiveMetrics = [
   },
   {
     code: "INDEX 02",
-    value: "≈200",
+    value: "200'E YAKIN",
     label: "Son 6 ayda üretilen video",
   },
   {
