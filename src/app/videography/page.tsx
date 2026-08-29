@@ -73,6 +73,60 @@ const projects = [
     video: "/videos/videography/maia-problems.mp4",
     poster: "/images/videography/maia-problems.jpg",
   },
+  {
+    id: "07",
+    title: "FUYAPI — Plak",
+    category: "AI + gerçek görüntü",
+    description:
+      "Yapay zekâyla üretilen açılışı gerçek marka görüntüleriyle tek bir görsel akışta birleştiren; senaryosu ve içerik seçimi tarafımdan hazırlanan çalışma.",
+    contribution:
+      "Senaryo · Creative Direction · AI Video · İçerik Seçimi · Kurgu",
+    video: "/videos/videography/fuyapi-ai-live.mp4",
+    poster: "/images/videography/fuyapi-ai-live.jpg",
+  },
+  {
+    id: "08",
+    title: "BYRON — Konum",
+    category: "UI motion design",
+    description:
+      "Markanın konum bilgisini kendi tasarladığım arayüz paneli, ritmik geçişler ve hava çekimleriyle anlatan sosyal medya içeriği.",
+    contribution: "UI Design · Motion Graphics · Kurgu · Bilgi Görselleştirme",
+    video: "/videos/videography/byron-location-ui.mp4",
+    poster: "/images/videography/byron-location-ui.jpg",
+  },
+  {
+    id: "09",
+    title: "ÇAPAR TESİSAT — Su Damlası",
+    category: "Blender 3D animasyon",
+    description:
+      "Gerçek mağaza ve ürün görüntülerini, Blender’da tarafımdan modellenip animasyonu hazırlanan yakın plan musluk ve su damlası sahnesiyle birleştiren reklam filmi.",
+    contribution:
+      "Blender 3D · 3D Modelleme · Animasyon · Kurgu · Görsel Süreklilik",
+    video: "/videos/videography/capar-blender-drop.mp4",
+    poster: "/images/videography/capar-blender-drop.jpg",
+  },
+] as const;
+const archiveMetrics = [
+  {
+    code: "INDEX 01",
+    value: "06",
+    label: "Seçili çalışma",
+  },
+  {
+    code: "INDEX 02",
+    value: "≈200",
+    label: "Son 6 ayda üretilen video",
+  },
+  {
+    code: "INDEX 03",
+    value: "AI + GERÇEK",
+    label: "Hibrit prodüksiyon",
+  },
+  {
+    code: "INDEX 04",
+    value: "UÇTAN UCA",
+    label: "Senaryo, çekim ve kurgu",
+  },
 ] as const;
 
 export default function VideographyPage() {
@@ -85,14 +139,14 @@ export default function VideographyPage() {
         <header className="border-b border-white/15 pb-14 pt-4 sm:pb-20">
           <Link
             href="/"
-            className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/45 transition hover:text-white"
+            className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/55 transition hover:text-white"
           >
             ← Polymath arşivine dön
           </Link>
 
           <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_360px] lg:items-end">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/35">
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">
                 Archive 01 / Videography
               </p>
 
@@ -107,12 +161,47 @@ export default function VideographyPage() {
             </p>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white/65">
-            <span>06 seçili çalışma</span>
-            <span>6 ayda 200’e yakın video</span>
-            <span>Farklı sektörler</span>
-            <span>AI + gerçek prodüksiyon</span>
-            <span>Bu portfolyo tarafımdan tasarlandı ve geliştirildi</span>
+          <div className="mt-12">
+            <div className="mb-3 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+              <span className="h-px w-8 bg-white/30" />
+              <span>Productıon ındex</span>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {archiveMetrics.map((metric) => (
+                <div
+                  key={metric.code}
+                  className="relative flex min-h-40 flex-col border border-white/20 bg-white/[0.015] p-5"
+                >
+                  <div className="flex items-center justify-between border-b border-white/15 pb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+                    <span>{metric.code}</span>
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 bg-white/70"
+                    />
+                  </div>
+
+                  <p className="mt-7 font-mono text-2xl tracking-[-0.04em] text-white">
+                    {metric.value}
+                  </p>
+
+                  <p className="mt-auto pt-5 text-sm leading-6 text-white/75">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-3 flex flex-col gap-3 border border-white/20 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+                Design / Development
+              </span>
+
+              <p className="text-sm text-white/75">
+                Bu portfolyo sayfasının tasarımı ve geliştirilmesi de bana
+                aittir.
+              </p>
+            </div>
           </div>
         </header>
 

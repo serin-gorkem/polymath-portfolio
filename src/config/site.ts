@@ -9,8 +9,8 @@ export const siteConfig = {
   email: "hello@gorkemserin.com",
 
   links: {
-    github: "https://github.com/",
-    linkedin: "https://www.linkedin.com/",
+    github: "https://github.com/serin-gorkem",
+    linkedin: "https://www.linkedin.com/in/gorkem-serin-097606227/",
   },
 
   navigation: [
