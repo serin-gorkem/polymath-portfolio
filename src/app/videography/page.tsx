@@ -109,7 +109,7 @@ const projects = [
 const archiveMetrics = [
   {
     code: "INDEX 01",
-    value: "06",
+    value: "09",
     label: "Seçili çalışma",
   },
   {
@@ -260,7 +260,7 @@ export default function VideographyPage() {
           <p>Görkem Serin — Video Editor & Creative Producer</p>
 
           <a
-            href="mailto:hello@gorkemserin.com"
+            href="mailto:gorkemserin@outlook.com"
             className="text-white/65 transition hover:text-white"
           >
             gorkemserin@outlook.com ↗
